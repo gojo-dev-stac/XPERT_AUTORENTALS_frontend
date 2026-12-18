@@ -10,3 +10,4 @@ __pycache__/
 /.env
 /.env.local
 .env.example
+XPERT_AUTORENTALS_frontend.code-workspace
