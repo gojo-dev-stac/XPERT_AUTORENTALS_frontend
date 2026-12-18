@@ -1,0 +1,125 @@
+.page-intro {
+  position: relative;
+  padding-block: clamp(72px, 6vw, 110px);
+  isolation: isolate;
+  background: radial-gradient(ellipse at right,#102645,transparent 80%);
+  overflow: hidden;
+}
+.page-intro > img {
+  z-index: -1;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 64%;
+  max-width: 1380px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  mask-image: linear-gradient(90deg, transparent, #0005 23%, black 53%);
+  animation: arrive .78s ease-out;
+}
+.page-intro::after {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,transparent, #05080e50 46%,transparent 65%), linear-gradient(0deg,#05080e7a,transparent 22%, transparent 82%, #05080e4d);
+}
+.page-intro.photo-interior::after, .page-intro.photo-support::after { background: linear-gradient(90deg,transparent 12%,#05080e9e 44%,#0000 82%); }
+.intro-copy { max-width: 51%; animation: slide-enter .45s ease both; }
+.intro-copy h1 { font: 735 clamp(42px, 4.6vw, 82px)/1.09 var(--font-display); transform: skewX(-8deg); color: white; letter-spacing: -.045em; text-wrap: balance; }
+.intro-copy p { font-size: clamp(17px,1.32vw,22px); line-height: 1.55; max-width: 28em; color: #d8e2ef; margin-top: 22px; text-wrap: pretty; }
+.intro-actions { margin-top: 30px; }
+
+.service-directory { padding-bottom: clamp(50px, 5vw, 94px); }
+.service-directory article {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: 4.4vw;
+  padding: 36px 0;
+  border-bottom: 1px solid #a8cbff38;
+}
+.service-directory article img { mix-blend-mode: screen; width: 100%; height: auto; }
+.service-directory h2, .faq-group h2 { font: 655 clamp(23px,2vw,33px)/1.28 var(--font-display); letter-spacing: -.038em; }
+.service-directory p { font-size: clamp(16px,1.16vw,19px); line-height: 1.58; color: #acbbd0; margin-top: 10px; max-width: 64ch; }
+.service-directory .conditions { max-width: 95ch; margin-top: 33px; font-size: 15px; }
+.conditions a { color: #45bbff; text-underline-offset: 3px; text-decoration: underline; }
+
+.about-intro, .detail-section { background: white; }
+.detail-section + .process { padding-top: 10px; }
+.detail-grid { display: grid; grid-template-columns: 1.45fr .88fr; gap: 8vw; margin-top: clamp(32px,3.5vw,58px); align-items: start; }
+.detail-copy { display: grid; justify-items: start; gap: 29px; }
+.detail-grid h3, .legal-page h2 { font-size: clamp(20px,1.52vw,26px); font-weight: 700; line-height: 1.22; letter-spacing: -.028em; margin-bottom: 10px; }
+.detail-aside { padding-left: min(3vw, 44px); border-left: 2px solid #1088ff; }
+.detail-aside ul { display: grid; gap: 14px; margin: 24px 0; }
+.detail-aside li { display: flex; gap: 12px; font-size: clamp(16px,1.15vw,19px); font-weight: 540; }
+.detail-aside li svg { flex: none; color: var(--blue-text); margin-top: 3px; }
+.detail-aside .text-link { margin-top: 24px; }
+
+.faq-index .wrap { display: grid; grid-template-columns: minmax(260px, .5fr) 1.25fr; gap: 8vw; align-items: start; }
+.faq-tools { position: sticky; top: calc(var(--nav-height) + 32px); }
+.search-label { display: block; margin-bottom: 11px; font-size: 17px; letter-spacing: -.02em; font-weight: 700; }
+.faq-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-left: 16px;
+  color: #5a6a81;
+  border-radius: 9px;
+  border: 1px solid #adbbce;
+  background: #fff;
+  min-height: 52px;
+}
+.faq-input input { outline: none; min-width: 0; flex: 1; color: var(--ink); }
+.faq-input input::placeholder { color: #5e6e83; }
+.faq-input input::-webkit-search-cancel-button { display: none; }
+.faq-input:focus-within { border-color: #0674fa; box-shadow: 0 0 0 3px #1383ff28; }
+.faq-input button { color: var(--ink); padding: 12px; }
+.faq-tools nav { display: grid; margin: 20px 0 30px; }
+.faq-tools nav a { display: flex; align-items: center; justify-content: space-between; font-size: 16px; font-weight: 600; gap: 16px; line-height: 1.45; padding: 14px 0; border-bottom: 1px solid #cfd8e2; }
+.faq-tools nav a svg, .faq-tools nav a:hover { color: var(--blue-text); }
+.faq-group { scroll-margin-top: 30px; }
+.faq-group + .faq-group { margin-top: 58px; }
+.faq-group h2 { margin-bottom: 24px; }
+.contact-copy > p { margin-top: 20px; }
+.contact-copy .text-link { margin-top: 26px; }
+.contact-details { display: grid; gap: 16px; margin-top: 28px; }
+.contact-details a { color: var(--blue-text); font-weight: 650; }
+.contact-details strong { color: var(--ink); font-size: 18px; font-weight: 650; }
+.contact-body .split-layout { grid-template-columns: 1fr 1.15fr; }
+.legal-page .wrap { max-width: 820px; }
+.legal-page .section-title { margin-bottom: 18px; }
+.legal-page section, .legal-page .text-link { margin-top: 35px; }
+
+@media (max-width: 1100px) {
+  .page-intro > img { width: 60%; }
+  .intro-copy { max-width: 54%; }
+  .intro-copy p { max-width: 95%; }
+  .intro-actions .btn { font-size: 14px; padding-inline: 13px; gap: 8px; }
+  .faq-index .wrap { gap: 5vw; }
+  .service-directory article { grid-template-columns: 90px 1fr auto; gap: 32px; }
+}
+@media (max-width: 740px) {
+  .page-intro { padding-block: 43px 48vw; }
+  .page-intro > img { height: 58vw; width: 100%; top: auto; mask-image: linear-gradient(0deg, black 68%, transparent); }
+  .page-intro::after, .page-intro.photo-interior::after, .page-intro.photo-support::after { background: linear-gradient(0deg,#05080e70,transparent 12%); }
+  .intro-copy { max-width: none; }
+  .intro-copy h1 { font-size: clamp(33px,8.8vw,49px); max-width: 15em; }
+  .intro-copy p { margin-top: 15px; font-size: 16px; }
+  .intro-actions { margin-top: 21px; gap: 10px; }
+  .intro-actions .btn { font-size: 13px; padding-inline: 11px; gap: 7px; }
+  .service-directory article { grid-template-columns: 68px 1fr; gap: 14px 20px; padding: 26px 0; }
+  .service-directory article h2 { font-size: 19px; }
+  .service-directory article .btn { grid-column: 2; justify-self: start; padding: 0; min-height: 35px; border: 0; background: none; color: #41b5ff; }
+  .service-directory article p { font-size: 15px; margin-top: 7px; }
+  .service-directory .conditions { font-size: 14px; }
+  .detail-grid { grid-template-columns: 1fr; gap: 40px; }
+  .detail-aside { padding-left: 22px; }
+  .faq-index .wrap, .contact-body .split-layout { grid-template-columns: 100%; gap: 42px; }
+  .faq-tools { position: static; }
+  .faq-tools nav { display: none; }
+  .faq-tools .text-link { margin-top: 18px; }
+  .faq-group + .faq-group { margin-top: 42px; }
+  .faq-group h2 { margin-bottom: 17px; }
+  .contact-body .message-form { grid-row: 1; }
+}

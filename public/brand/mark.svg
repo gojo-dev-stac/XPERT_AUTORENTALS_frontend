@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-labelledby="title">
+  <title id="title">Xpert Autorentals mark</title>
+  <defs>
+    <linearGradient id="ice" x1="0" y1=".85" x2="1" y2=".15">
+      <stop stop-color="#0069ff"/><stop offset=".66" stop-color="#19b9ff"/><stop offset="1" stop-color="#88e1ff"/>
+    </linearGradient>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#9fb5d1"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="M12 24h29l19 18-18 13z"/>
+  <path fill="url(#silver)" d="M51 63l17-14 33 35H71z"/>
+  <path fill="url(#ice)" d="M0 84 37 53Q76 19 108 12L32 84Z"/>
+</svg>

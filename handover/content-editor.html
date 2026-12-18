@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Content editor | Xpert Autorentals</title>
+    <style>
+      @font-face { font-family: DM; src: url('../public/fonts/dm-sans.woff2'); }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f5f7fa; color: #08182d; font: 16px/1.5 DM, sans-serif; }
+      header { background: #05080e; color: #fff; }
+      header div, main { margin: auto; width: min(90%, 810px); }
+      header div { padding-block: 25px; display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+      main { padding-block: 40px; }
+      h1 { font-size: 24px; margin: 0; }
+      p { color: #435775; margin: 0 0 20px; }
+      label, h2 { display: block; font-size: 16px; font-weight: 650; margin-block: 15px; }
+      h2 { margin: 30px 0 0; color: #055cbb; font-size: 18px; }
+      input:not([type='checkbox']), textarea, select { display: block; width: 100%; padding: 10px; background: #fff; color: #091829; border: 1px solid #96a7ba; border-radius: 6px; margin-top: 4px; font: 400 16px/1.4 DM,sans-serif; }
+      input[type='checkbox'] { width: 18px; height: 18px; margin-right: 9px; vertical-align: middle; }
+      details { border-top: 1px solid #aabace; padding: 19px 0; }
+      summary { font-size: 20px; font-weight: 700; cursor: pointer; }
+      summary + p { margin-block: 15px; }
+      section { border-bottom: 1px solid #dce3ea; padding-bottom: 13px; margin-bottom: 14px; }
+      button { border: none; border-radius: 7px; color: #fff; background: #0367d9; cursor: pointer; padding: 11px 15px; font: 650 15px DM,sans-serif; }
+      button:hover { background: #03499a; }
+      button.remove { background: transparent; color: #972228; padding: 5px 0; }
+      button:disabled { opacity: .45; cursor: default; }
+      footer { padding: 15px 0; background: #f5f7fa; border-top: 1px solid #aabace; position: sticky; bottom: 0; }
+      #status { margin-bottom: 8px; }
+    </style>
+  </head>
+  <body>
+    <header><div><img width="164" src="../public/brand/xpert.svg" alt="Xpert Autorentals"><h1>Offline content editor</h1></div></header>
+    <main>
+      <p>Choose <strong>src/content/website.json</strong> from the project. Edit the sections below and download your updated file. Replace the original file and rebuild the site to publish your changes.</p>
+      <p>This editor works on your device. Only include information approved for public use. Never enter credentials, private customer messages or enquiry delivery settings.</p>
+      <label>Open website.json<input type="file" accept=".json" id="picker"></label>
+      <form>
+        <div id="sections"></div>
+        <footer>
+          <p role="status" id="status"></p>
+          <button id="save" disabled>Download website.json</button>
+        </footer>
+      </form>
+    </main>
+    <script>
+      const sections = document.getElementById('sections');
+      const save = document.getElementById('save');
+      const message = document.getElementById('status');
+      let data;
+
+      function add(parent, tag, text = '') {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        parent.append(element);
+        return element;
+      }
+
+      function group(title, tip) {
+        const el = add(sections, 'details');
+        add(el, 'summary', title);
+        if (tip) add(el, 'p', tip);
+        return el;
+      }
+
+      function field(parent, record, key, title, type = 'text', optional = false) {
+        const label = add(parent, 'label', title);
+        const el = add(label, Array.isArray(type) ? 'select' : type === 'long' ? 'textarea' : 'input');
+        if (Array.isArray(type)) {
+          for (const choice of type) add(el, 'option', choice).value = choice;
+        } else if (type === 'long') el.rows = 3;
+        else el.type = type;
+        if (type === 'checkbox') {
+          label.prepend(el);
+          el.checked = !!record[key];
+        } else {
+          el.value = record[key];
+          el.required = !optional;
+        }
+        if (type === 'url') el.pattern = 'https://.+';
+        el.addEventListener('input', () => {
+          record[key] = type === 'checkbox' ? el.checked : el.value.trim();
+          message.textContent = 'You have unsaved changes.';
+        });
+        return el;
+      }
+
+      function collection(parent, list, name, fields) {
+        const items = add(parent, 'div');
+        const insert = add(parent, 'button', 'Add ' + name);
+        insert.type = 'button';
+        function draw(record) {
+          const entry = add(items, 'section');
+          for (const [key, label, type] of fields) field(entry, record, key, label, type);
+          const remove = add(entry, 'button', 'Remove ' + name);
+          remove.type = 'button';
+          remove.className = 'remove';
+          remove.onclick = () => {
+            if (!confirm('Remove this ' + name + '?')) return;
+            list.splice(list.indexOf(record), 1);
+            entry.remove();
+            message.textContent = 'You have unsaved changes.';
+          };
+          return entry;
+        }
+        list.forEach(draw);
+        insert.onclick = () => {
+          const record = Object.fromEntries(fields.map(([key,, type]) => [key, type === 'checkbox' ? false : '']));
+          list.push(record);
+          draw(record).querySelector('input,textarea').focus();
+        };
+      }
+
+      function showEditor() {
+        const contact = group('Contact and company details', 'All fields here are optional. Leave unconfirmed details empty. A phone number switches call requests to click-to-call links.');
+        for (const [key, label, type] of [
+          ['phone','Telephone','tel'], ['email','Public email','email'], ['whatsapp','Approved WhatsApp link (https://)','url'],
+          ['address','Business address'], ['serviceArea','Service area'], ['openingHours','Opening hours'], ['companyDetails','Legal name and registration details'],
+        ]) field(contact, data.business, key, label, type, true);
+        collection(contact, data.business.social, 'social link', [['name','Network'],['url','Public profile','url']]);
+        const hero = group('Homepage headlines', 'Keep each line close to its current length. Check both mobile and desktop before publishing.');
+        data.slides.forEach((slide, i) => {
+          add(hero, 'h2', 'Scene ' + (i + 1) + ': ' + slide.scene);
+          slide.headline.forEach((_, n) => {field(hero, slide.headline, n, 'Line ' + (n + 1)).maxLength = 16;});
+          field(hero, slide, 'intro', 'Supporting sentence', 'long').maxLength = 108;
+        });
+        const photos = group('Page photography', 'Select from the optimised site images. The homepage 3D scenes also use dedicated depth maps, so they are managed separately.');
+        for (const key of Object.keys(data.photos)) {
+          field(photos, data.photos, key, key === 'enquiry' ? 'Closing enquiry section' : key === 'faqs' ? 'FAQs' : key[0].toUpperCase() + key.slice(1), ['saloon','suv','taxi','interior','support','road','rear']);
+        }
+        const benefits = group('Benefits and process');
+        data.benefits.forEach((row, i) => {
+          field(benefits, row, 'title', 'Benefit ' + (i+1));
+          field(benefits, row, 'text', 'Explanation', 'long');
+        });
+        data.processSteps.forEach((row, i) => {
+          field(benefits, row, 0, 'Step ' + (i+1));
+          field(benefits, row, 1, 'Explanation', 'long');
+        });
+        for (const topic of data.faqs) {
+          const section = group('FAQs: ' + topic.title);
+          collection(section, topic.items, 'question', [['question','Question'],['answer','Answer','long'],['preview','Include in homepage FAQs','checkbox']]);
+        }
+        const reviews = group('Customer reviews', 'Add only genuine customer feedback with permission to publish the exact quote and attribution. An empty list hides this section.');
+        collection(reviews, data.business.reviews, 'review', [['quote','Approved quote','long'], ['attribution','Approved attribution']]);
+      }
+
+      document.getElementById('picker').onchange = async (event) => {
+        if (!event.target.files.length) return;
+        sections.replaceChildren();
+        save.disabled = true;
+        try {
+          data = JSON.parse(await event.target.files[0].text());
+          showEditor();
+          save.disabled = false;
+          message.textContent = 'File ready to edit.';
+        } catch {
+          sections.replaceChildren();
+          message.textContent = 'Please open the original website.json file.';
+        }
+      };
+
+      document.querySelector('form').addEventListener('invalid', event => { event.target.closest('details').open = true; }, true);
+      document.querySelector('form').onsubmit = (event) => {
+        event.preventDefault();
+        if (!data.faqs.some(topic => topic.items.length)) {
+          message.textContent = 'Include at least one question before downloading.';
+          return;
+        }
+        const file = new Blob([JSON.stringify(data, null, 2) + '\n'], {type: 'application/json'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(file);
+        link.download = 'website.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+        message.textContent = 'Download started. Replace src/content/website.json, preview the result, then rebuild.';
+      };
+    </script>
+  </body>
+</html>

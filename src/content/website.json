@@ -1,0 +1,173 @@
+{
+  "business": {
+    "phone": "",
+    "email": "",
+    "whatsapp": "",
+    "address": "",
+    "serviceArea": "",
+    "openingHours": "",
+    "companyDetails": "",
+    "social": [],
+    "reviews": []
+  },
+  "slides": [
+    {
+      "scene": "saloon",
+      "headline": [
+        "Drive Forward.",
+        "We\u2019ll Handle",
+        "the Rest."
+      ],
+      "intro": "Professional vehicle replacement and accident management support when you need it most.",
+      "primary": "Request a Vehicle",
+      "type": "replacement",
+      "secondary": "Explore Services",
+      "href": "#services"
+    },
+    {
+      "scene": "suv",
+      "headline": [
+        "After an",
+        "Accident,",
+        "Talk to Us."
+      ],
+      "intro": "Talk through the accident, your next steps and your options for getting back on the road.",
+      "primary": "Get Accident Support",
+      "type": "accident",
+      "secondary": "How It Works",
+      "href": "/accident-management"
+    },
+    {
+      "scene": "taxi",
+      "headline": [
+        "Your Taxi.",
+        "Your Work.",
+        "Our Support."
+      ],
+      "intro": "Replacement options for licensed taxi, hackney carriage and private-hire drivers.",
+      "primary": "Request a Taxi",
+      "type": "taxi",
+      "secondary": "Driver Services",
+      "href": "/taxi-private-hire"
+    }
+  ],
+  "benefits": [
+    {
+      "title": "Clear communication",
+      "text": "We explain your options, any conditions and the next steps in plain English."
+    },
+    {
+      "title": "A practical vehicle match",
+      "text": "We ask about the things you use every day, from boot space to the right transmission."
+    },
+    {
+      "title": "Personal support",
+      "text": "Speak to the team about your circumstances and get updates on your enquiry."
+    }
+  ],
+  "processSteps": [
+    [
+      "Get in touch",
+      "Send a short enquiry or request a call from the team."
+    ],
+    [
+      "Tell us what happened",
+      "Share the basics of the incident and how it affects your travel."
+    ],
+    [
+      "Discuss your options",
+      "Talk through vehicle requirements, eligibility and any costs before you decide."
+    ],
+    [
+      "Stay informed",
+      "Receive updates on the arrangements and ask questions as things change."
+    ]
+  ],
+  "faqs": [
+    {
+      "title": "Replacement vehicles",
+      "items": [
+        {
+          "question": "Can I get a replacement vehicle after an accident?",
+          "answer": "Possibly. We look at the circumstances of the accident, whether your vehicle is usable, what transport you need and what is available. An enquiry is the first step, not a confirmed booking.",
+          "preview": true
+        },
+        {
+          "question": "Will I get the same make and model as my car?",
+          "answer": "A like-for-like vehicle is chosen around practical needs such as seats, space and transmission. An identical make, model or trim cannot be guaranteed.",
+          "preview": true
+        },
+        {
+          "question": "How soon can a vehicle be arranged?",
+          "answer": "Timing depends on eligibility checks, your location and vehicle availability. Let us know when you need transport and the team can discuss a realistic timeframe with you."
+        },
+        {
+          "question": "Can I choose an automatic or ask for extra seats?",
+          "answer": "Yes. Add these requirements in the vehicle step of the enquiry. We will take them into account when checking what is available."
+        }
+      ]
+    },
+    {
+      "title": "Accidents, costs and insurance",
+      "items": [
+        {
+          "question": "What if I am not sure who was at fault?",
+          "answer": "Select Unsure in the enquiry form. Tell us what you know without guessing. We can discuss your transport needs, but we do not decide liability.",
+          "preview": true
+        },
+        {
+          "question": "Who pays for the replacement vehicle?",
+          "answer": "It depends on your circumstances and the agreement offered. Payment by another insurer is not automatic. Check the hire charges, insurance, excess and any costs you could be responsible for before agreeing.",
+          "preview": true
+        },
+        {
+          "question": "Do I still need to contact my insurer?",
+          "answer": "Yes. Check and follow the notification requirements in your policy. Sending us an enquiry does not notify your insurer or open an insurance claim."
+        },
+        {
+          "question": "What information should I have ready?",
+          "answer": "Start with the approximate date, a brief description of the incident and your vehicle needs. Keep documents and photos safe. Do not include medical details, bank information or identity documents in your first message."
+        }
+      ]
+    },
+    {
+      "title": "Taxi and private hire",
+      "items": [
+        {
+          "question": "Can you help taxi and private-hire drivers?",
+          "answer": "Yes, you can enquire about a taxi, hackney carriage or private-hire replacement. Availability depends on your licensing authority, operator requirements, eligibility and suitable insurance for the work.",
+          "preview": true
+        },
+        {
+          "question": "Can I use any replacement car for paid journeys?",
+          "answer": "No. You must confirm the vehicle is appropriately licensed and insured for the work and meets any operator requirements before carrying paying passengers."
+        }
+      ]
+    },
+    {
+      "title": "Making an enquiry",
+      "items": [
+        {
+          "question": "Can I ask the team to call me?",
+          "answer": "Choose Request a Call on the Contact Us page to leave your name and phone number. If you are making a vehicle enquiry, you can also select Phone as your preferred contact method in the final step."
+        },
+        {
+          "question": "How do I check if you cover my area?",
+          "answer": "Include the town or general area where you need a vehicle in the notes. The team can check availability and local requirements for you. There is no need to give a full address yet."
+        },
+        {
+          "question": "Does sending the form commit me to a hire agreement?",
+          "answer": "No. The form is a request to discuss your options. A booking or hire agreement is separate and you can review its terms before deciding."
+        }
+      ]
+    }
+  ],
+  "photos": {
+    "about": "saloon",
+    "services": "interior",
+    "faqs": "interior",
+    "contact": "support",
+    "benefits": "road",
+    "enquiry": "rear"
+  }
+}

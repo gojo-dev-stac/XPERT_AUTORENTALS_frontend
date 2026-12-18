@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 108" role="img" aria-labelledby="title">
+  <title id="title">Xpert Autorentals</title>
+  <defs>
+    <linearGradient id="silver" x2="0" y2="1">
+      <stop stop-color="#081d37"/><stop offset=".48" stop-color="#102542"/><stop offset="1" stop-color="#183659"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".8" y2=".3">
+      <stop stop-color="#005dff"/><stop offset="1" stop-color="#1fbdff"/>
+    </linearGradient>
+    <linearGradient id="sweep" x2="1" y2=".1">
+      <stop stop-color="#076cff"/><stop offset=".25" stop-color="#14bfff"/><stop offset=".41" stop-color="#118bff"/>
+      <stop offset=".55" stop-color="#081d37"/><stop offset=".79" stop-color="#244068"/><stop offset="1" stop-color="#081d37"/>
+    </linearGradient>
+  </defs>
+  <g id="x-mark">
+    <path fill="url(#blue)" d="M15 22h30l16 15-18 13z"/>
+    <path fill="url(#silver)" d="M53 59l16-13 30 31H70z"/>
+    <path fill="url(#sweep)" d="M0 77C40 47 93 1 164 1c36 0 61 6 97 17 37 1 71 3 96 11-37-5-69-5-100-5C220 14 195 10 166 10 114 10 75 38 34 77Z"/>
+    <path fill="url(#silver)" d="M97 29c32-12 79-16 121-8-44-2-56 3-63 4z"/>
+  </g>
+  <g id="pert" fill="url(#silver)" transform="translate(113 33) skewX(-16)" fill-rule="evenodd">
+    <path d="M0 44V5C0 2 2 0 5 0h42c10 0 14 4 14 13v6c0 9-5 14-15 14H17v11zm17-22h23c3 0 4-1 4-4v-3c0-2-1-3-4-3H17z"/>
+    <path d="M64 44V6c0-4 2-6 6-6h49v12H81v5h33v10H81v6h38v11z"/>
+    <path d="M125 44V5c0-3 2-5 5-5h41c10 0 14 4 14 12v6c0 7-4 11-11 12l15 14h-22l-13-13h-12v13zm17-24h22c3 0 4-1 4-3v-2c0-2-1-3-4-3h-22z"/>
+    <path d="M190 0h56v13h-19v31h-18V13h-19z"/>
+  </g>
+  <g id="autorentals" fill-rule="evenodd" transform="translate(25 87) skewX(-16)">
+    <g fill="#007ce7">
+      <path d="M0 20 9 0h8l9 20h-7l-1.5-3.5h-10L6 20zm9-8h7l-3.5-8z"/>
+      <path d="M32 0h6v12c0 2 1 3 3 3h5c2 0 3-1 3-3V0h6v13c0 5-2 7-8 7h-7c-6 0-8-2-8-7z"/>
+      <path d="M62 0h22v5h-8v15h-6V5h-8z"/>
+      <path d="M91 7c0-5 2-7 8-7h8c6 0 8 2 8 7v6c0 5-2 7-8 7h-8c-6 0-8-2-8-7zm6 1v4c0 2 1 3 3 3h6c2 0 3-1 3-3V8c0-2-1-3-3-3h-6c-2 0-3 1-3 3z"/>
+    </g>
+    <g fill="url(#silver)">
+      <path d="M124 20V0h16c5 0 7 2 7 6v2c0 3-1 5-5 6l6 6h-8l-5-6h-5v6zm6-11h9c1 0 2-.5 2-2s-1-2-2-2h-9z"/>
+      <path d="M155 0h20v5h-14v3h12v4h-12v3h14v5h-20z"/>
+      <path d="M183 20V0h8l10 13V0h6v20h-8L189 7v13z"/>
+      <path d="M215 0h22v5h-8v15h-6V5h-8z"/>
+      <path d="M240 20 249 0h8l9 20h-7l-1.5-3.5h-10L246 20zm9-8h7l-3.5-8z"/>
+      <path d="M272 0h6v15h13v5h-19z"/>
+      <path d="M298 20v-5h14c2 0 2-3 0-3h-8c-5 0-7-1-7-6s2-6 7-6h15v5h-14c-2 0-2 3 0 3h8c5 0 7 1 7 6s-2 6-7 6z"/>
+    </g>
+  </g>
+</svg>
